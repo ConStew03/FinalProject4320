@@ -1,0 +1,13 @@
+# Builds the image from the Dockerfile and runs the web app in a container.
+# Start:  docker compose up --build        Stop:  docker compose down
+services:
+  web:
+    build: .
+    container_name: trip_reservations
+    ports:
+      - "5005:5000"   # open http://localhost:5005 (Macs use port 5000 for AirPlay)
+    volumes:
+      - .:/app        # share this folder with the container: code changes and new reservations persist
+    environment:
+      FLASK_DEBUG: "1"
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}

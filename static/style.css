@@ -1,0 +1,82 @@
+/* Shared styles for every page */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    background: #1f3a5f;
+    color: #fff;
+}
+
+.site-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.main-menu-link {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.main-menu-link:hover {
+    background: #fff;
+    color: #1f3a5f;
+}
+
+.content {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+.menu-options {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.menu-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #1f3a5f;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.menu-button:hover {
+    background: #2d5286;
+}
+
+.flash {
+    padding: 10px 14px;
+    border-radius: 4px;
+    background: #e3ecf7;
+}
+
+.flash-error {
+    background: #fbe3e3;
+    color: #8a1c1c;
+}
+
+.flash-success {
+    background: #e2f5e5;
+    color: #1d6b2c;
+}
