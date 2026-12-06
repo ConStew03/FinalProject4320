@@ -4,6 +4,9 @@
 
 {% block content %}
     <h1>Reserve a Seat</h1>
-    {# FNL-3: form (first name, last name, seat row, seat column), seating chart, reservation code #}
+
+    {% include "seating_chart.html" %}
+
+    {# FNL-3: reservation form and reservation code #}
     <p>The reservation form is coming soon.</p>
 {% endblock %}

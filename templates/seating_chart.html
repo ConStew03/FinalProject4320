@@ -1,0 +1,38 @@
+<div class="seating-container">
+    <h2>Bus Seating Chart</h2>
+
+    <div class="seating-legend">
+        <span class="legend-available">Available</span>
+        <span class="legend-reserved">Reserved</span>
+    </div>
+
+    <p class="bus-front">Front of Bus</p>
+
+    <div class="bus-seating">
+        {% for row in get_seating_chart() %}
+        <div class="seat-row">
+
+            <span class="row-number">
+                {{ loop.index }}
+            </span>
+
+            {% for seat in row %}
+            <div class="seat {{ 'reserved' if seat.reserved else 'available' }}">
+
+                <strong>
+                    {{ seat.row + 1 }}{{ "ABCD"[seat.column] }}
+                </strong>
+
+                <span>${{ seat.price }}</span>
+
+                <small>
+                    {{ "Reserved" if seat.reserved else "Available" }}
+                </small>
+
+            </div>
+            {% endfor %}
+
+        </div>
+        {% endfor %}
+    </div>
+</div>
