@@ -6,7 +6,8 @@ the seating chart, total sales and every reservation.
 import os
 
 from flask import Flask, render_template
-from flask_sqlalchemy import SQLAlchemy
+from models import db
+from seating import get_seating_chart
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DATABASE_PATH = os.path.join(BASE_DIR, "data", "reservations.db")
@@ -19,7 +20,8 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 # Shared SQLAlchemy handle. Models for the reservations and admins tables go in
 # models.py (FNL-2) and import `db` from here.
-db = SQLAlchemy(app)
+db.init_app(app)
+app.add_template_global(get_seating_chart)
 
 
 @app.route("/")

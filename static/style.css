@@ -80,3 +80,81 @@ body {
     background: #e2f5e5;
     color: #1d6b2c;
 }
+/* Bus seating chart - FNL-2 */
+
+.seating-container {
+    margin: 24px auto;
+    text-align: center;
+}
+
+.seating-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.legend-available {
+    color: #237a3b;
+    font-weight: bold;
+}
+
+.legend-reserved {
+    color: #b52c2c;
+    font-weight: bold;
+}
+
+.bus-front {
+    font-weight: bold;
+}
+
+.bus-seating {
+    max-width: 500px;
+    margin: auto;
+    padding: 16px;
+    background: #fff;
+    border: 2px solid #ccc;
+    border-radius: 16px;
+    overflow-x: auto;
+}
+
+.seat-row {
+    display: grid;
+    grid-template-columns: 24px repeat(4, minmax(60px, 1fr));
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.row-number {
+    font-weight: bold;
+}
+
+.seat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 4px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.seat:nth-child(3) {
+    margin-right: 12px;
+}
+
+.seat small {
+    font-size: 10px;
+}
+
+.seat.available {
+    background: #d9f2df;
+    border: 1px solid #70b77e;
+    color: #237a3b;
+}
+
+.seat.reserved {
+    background: #f8d7da;
+    border: 1px solid #d47b83;
+    color: #b52c2c;
+}
