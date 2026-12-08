@@ -8,6 +8,7 @@ import os
 from flask import Flask, render_template, request
 from models import db, Reservation
 from seating import get_seating_chart
+from login import admin_required, register_login_routes
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DATABASE_PATH = os.path.join(BASE_DIR, "data", "reservations.db")
@@ -131,13 +132,12 @@ def reserve():
     )
 
 
-@app.route("/admin/login", methods=["GET", "POST"])
-def admin_login():
-    """Admin login form (FNL-4)."""
-    return render_template("admin_login.html")
+# Admin login and logout pages live in login.py (FNL-4)
+register_login_routes(app)
 
 
 @app.route("/admin")
+@admin_required
 def admin():
     """Admin page: seating chart, total sales, reservation list (FNL-5, FNL-6)."""
     return render_template("admin.html")
