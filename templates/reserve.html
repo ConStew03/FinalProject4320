@@ -5,8 +5,83 @@
 {% block content %}
     <h1>Reserve a Seat</h1>
 
-    {% include "seating_chart.html" %}
+<!-- Display the bus seating chart -->
+{% include "seating_chart.html" %}
 
-    {# FNL-3: reservation form and reservation code #}
-    <p>The reservation form is coming soon.</p>
+<h2>Reservation Form</h2>
+
+<!-- Successful reservation message -->
+{% if message %}
+    <div class="success-message">
+        <h3>{{ message }}</h3>
+
+        <p>Your reservation code is:</p>
+
+        <h2>{{ reservation_code }}</h2>
+
+        <p>Please save this code for your records.</p>
+    </div>
+{% endif %}
+
+<!-- Error message -->
+{% if error %}
+    <div class="error-message">
+        <p>{{ error }}</p>
+    </div>
+{% endif %}
+
+<!-- Reservation form -->
+<form method="POST" action="{{ url_for('reserve') }}">
+
+    <p>
+        <label for="first_name">First Name:</label>
+        <input
+            type="text"
+            id="first_name"
+            name="first_name"
+            required
+        >
+    </p>
+
+    <p>
+        <label for="last_name">Last Name:</label>
+        <input
+            type="text"
+            id="last_name"
+            name="last_name"
+            required
+        >
+    </p>
+
+    <p>
+        <label for="seat_row">Seat Row (1-12):</label>
+        <input
+            type="number"
+            id="seat_row"
+            name="seat_row"
+            min="1"
+            max="12"
+            required
+        >
+    </p>
+
+    <p>
+        <label for="seat_column">Seat Column (1-4):</label>
+        <input
+            type="number"
+            id="seat_column"
+            name="seat_column"
+            min="1"
+            max="4"
+            required
+        >
+    </p>
+
+    <button type="submit">Reserve Seat</button>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('main_menu') }}">Return to Main Menu</a>
 {% endblock %}
