@@ -43,6 +43,12 @@ def generate_reservation_code(first_name):
 @app.route("/")
 def main_menu():
     """Main menu: reserve a seat or log in as an administrator (requirement B)."""
+    return render_template("index.html")
+
+
+@app.route("/reserve", methods=["GET", "POST"])
+def reserve():
+    """Reserve a seat form and reservation code (FNL-3)."""
     message = None
     error = None
     reservation_code = None
@@ -123,12 +129,6 @@ def main_menu():
         error=error,
         reservation_code=reservation_code
     )
-
-
-@app.route("/reserve", methods=["GET", "POST"])
-def reserve():
-    """Reserve a seat form and reservation code (FNL-3)."""
-    return render_template("reserve.html")
 
 
 @app.route("/admin/login", methods=["GET", "POST"])
