@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Admin Dashboard</h1>
+
+  
+  <p><strong>Total Sales:</strong> ${{ "%.2f"|format(total_sales) }}</p>
+  {% include "seating_chart.html" %}
+
+  <hr>
+
+  <h2>Current Reservations</h2>
+
+  {% if reservations %}
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Seat</th>
+          <th>Reservation Code</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for res in reservations %}
+          <tr>
+            
+            <td>{{ res.passenger_name }}</td>
+            <td>Row {{ res.seat_row }}, Seat {{ res.seat_column }}</td>
+            <td>{{ res.e_ticket_number }}</td>
+            <td>
+              <form action="{{ url_for('delete_reservation', reservation_id=res.id) }}" method="POST"
+                    onsubmit="return confirm('Are you sure you want to delete this reservation?');">
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No reservations found.</p>
+  {% endif %}
+{% endblock %}
