@@ -4,9 +4,23 @@
 
 {% block content %}
     <h1>Admin Portal</h1>
-    <p>Logged in as <strong>{{ session["admin_user"] }}</strong> ·
-        <a href="{{ url_for('admin_logout') }}">Log out</a></p>
 
-    {# FNL-5: seating chart + total sales.  FNL-6: reservation list with delete buttons. #}
-    <p>The admin portal is coming soon.</p>
+    <p>
+        Logged in as <strong>{{ session["admin_user"] }}</strong> |
+        <a href="{{ url_for('admin_logout') }}">Log out</a>
+    </p>
+
+    <!-- Display the bus seating chart -->
+    {% include "seating_chart.html" %}
+
+    <!-- Display total sales -->
+    <h2>Total Sales</h2>
+    <p><strong>${{ "%.2f"|format(total_sales) }}</strong></p>
+
+    <!-- FNL-6: Reservation list and delete buttons -->
+
+    <br>
+
+    <a href="{{ url_for('main_menu') }}">Return to Main Menu</a>
+
 {% endblock %}
