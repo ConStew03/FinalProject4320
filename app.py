@@ -9,6 +9,7 @@ from flask import Flask, render_template, request
 from models import db, Reservation
 from seating import get_seating_chart, get_cost_matrix
 from login import admin_required, register_login_routes
+from admin_route import register_admin_routes
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DATABASE_PATH = os.path.join(BASE_DIR, "data", "reservations.db")
@@ -134,6 +135,9 @@ def reserve():
 
 # Admin login and logout pages live in login.py (FNL-4)
 register_login_routes(app)
+
+# Deleting reservations lives in admin_route.py (FNL-6)
+register_admin_routes(app)
 
 
 @app.route("/admin")

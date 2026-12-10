@@ -1,0 +1,33 @@
+{# Reservation list with delete buttons (FNL-6). Included by admin.html. #}
+<h2>Current Reservations</h2>
+
+{% if reservations %}
+    <table class="reservation-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Seat</th>
+                <th>Reservation Code</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for res in reservations %}
+            <tr>
+                <td>{{ res.passengerName }}</td>
+                {# Seats are stored starting at 0; show them like the seating chart, e.g. 1A #}
+                <td>{{ res.seatRow + 1 }}{{ "ABCD"[res.seatColumn] }}</td>
+                <td>{{ res.eTicketNumber }}</td>
+                <td>
+                    <form action="{{ url_for('delete_reservation', reservation_id=res.id) }}" method="POST"
+                          onsubmit="return confirm('Are you sure you want to delete this reservation?');">
+                        <button type="submit" class="delete-button">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No reservations found.</p>
+{% endif %}
