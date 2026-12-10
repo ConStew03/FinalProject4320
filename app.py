@@ -7,7 +7,7 @@ import os
 
 from flask import Flask, render_template, request
 from models import db, Reservation
-from seating import get_seating_chart
+from seating import get_seating_chart, get_cost_matrix
 from login import admin_required, register_login_routes
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -140,7 +140,26 @@ register_login_routes(app)
 @admin_required
 def admin():
     """Admin page: seating chart, total sales, reservation list (FNL-5, FNL-6)."""
-    return render_template("admin.html")
+
+    # Get all reservations from the database
+    reservations = Reservation.query.all()
+
+    # Get the pricing matrix
+    cost_matrix = get_cost_matrix()
+
+    # Calculate total sales from reserved seats
+    total_sales = 0
+
+    for reservation in reservations:
+        total_sales += cost_matrix[reservation.seatRow][reservation.seatColumn]
+
+    # Display the seating chart and total sales
+    return render_template(
+        "admin.html",
+        seating_chart=get_seating_chart(),
+        total_sales=total_sales,
+        reservations=reservations
+    )
 
 
 if __name__ == "__main__":
